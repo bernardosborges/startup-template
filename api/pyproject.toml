@@ -10,6 +10,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "pyright>=1.1.414",
     "pytest>=9.2.0",
     "ruff>=0.17.4",
 ]
@@ -34,3 +35,9 @@ known-first-party = ["app"]
 [tool.ruff.format]
 line-ending = "lf"
 docstring-code-format = true
+
+[tool.pyright]
+include = ["app", "tests"]
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "strict"
