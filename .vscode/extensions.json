@@ -1,0 +1,14 @@
+{
+  "recommendations": [
+    "ms-python.python",
+    "charliermarsh.ruff",
+    "tamasfe.even-better-toml",
+    "editorconfig.editorconfig",
+    "ms-azuretools.vscode-containers",
+    "mhutchie.git-graph",
+    "github.vscode-github-actions",
+    "anthropic.claude-code",
+    "dbaeumer.vscode-eslint",
+    "bradlc.vscode-tailwindcss"
+  ]
+}
