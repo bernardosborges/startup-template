@@ -1,0 +1,62 @@
+default_install_hook_types: [pre-commit, commit-msg, pre-push]
+default_stages: [pre-commit]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-added-large-files
+        args: [--maxkb=500]
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: mixed-line-ending
+        args: [--fix=lf]
+
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.5.0
+    hooks:
+      - id: detect-secrets
+        args: [--baseline, .secrets.baseline]
+        exclude: (^|/)uv\.lock$|^\.secrets\.baseline$
+
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v4.5.0
+    hooks:
+      - id: conventional-pre-commit
+        stages: [commit-msg]
+
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check (api)
+        entry: uv run --directory api ruff check --fix .
+        language: system
+        files: ^api/.*\.py$
+        pass_filenames: false
+
+      - id: ruff-format
+        name: ruff format (api)
+        entry: uv run --directory api ruff format .
+        language: system
+        files: ^api/.*\.py$
+        pass_filenames: false
+
+      - id: pyright
+        name: pyright (api)
+        entry: uv run --directory api pyright
+        language: system
+        files: ^api/.*\.py$
+        pass_filenames: false
+        stages: [pre-push]
+
+      - id: pytest
+        name: pytest (api)
+        entry: uv run --directory api pytest -q
+        language: system
+        files: ^api/
+        pass_filenames: false
+        stages: [pre-push]
