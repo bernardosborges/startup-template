@@ -1,0 +1,27 @@
+# Secrets — never bake into the image
+.env
+.env.*
+
+# Python caches and virtualenv
+.venv/
+**/__pycache__
+**/*.py[cod]
+
+# Tooling caches and reports
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Not needed at runtime
+tests/
+*.md
+Dockerfile
+.dockerignore
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+**/.DS_Store
