@@ -21,7 +21,7 @@ repos:
     hooks:
       - id: detect-secrets
         args: [--baseline, .secrets.baseline]
-        exclude: (^|/)uv\.lock$|^\.secrets\.baseline$
+        exclude: (^|/)(uv|package)(-lock)?\.(lock|json)$|^\.secrets\.baseline$
 
   - repo: https://github.com/compilerla/conventional-pre-commit
     rev: v4.5.0
@@ -31,6 +31,7 @@ repos:
 
   - repo: local
     hooks:
+      # --- api ---
       - id: ruff-check
         name: ruff check (api)
         entry: uv run --directory api ruff check --fix .
@@ -58,5 +59,21 @@ repos:
         entry: uv run --directory api pytest -q
         language: system
         files: ^api/
+        pass_filenames: false
+        stages: [pre-push]
+
+      # --- web ---
+      - id: eslint
+        name: eslint (web)
+        entry: npm --prefix web run lint
+        language: system
+        files: ^web/.*\.(ts|tsx|js|jsx|mjs)$
+        pass_filenames: false
+
+      - id: tsc
+        name: tsc (web)
+        entry: npm --prefix web run typecheck
+        language: system
+        files: ^web/.*\.(ts|tsx)$
         pass_filenames: false
         stages: [pre-push]
