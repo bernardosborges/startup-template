@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Build artifacts
+dist/
+build/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Lint & type checking
+.ruff_cache/
+.mypy_cache/
+
+# Node / Next.js
+node_modules/
+.next/
+
+# Supabase local
+supabase/.branches
+supabase/.temp
+
+# Claude Code (personal settings)
+.claude/settings.local.json
+
+# IDEs / OS
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
