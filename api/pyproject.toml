@@ -12,6 +12,7 @@ dependencies = [
 dev = [
     "pyright>=1.1.414",
     "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
     "ruff>=0.17.4",
 ]
 
@@ -41,3 +42,6 @@ include = ["app", "tests"]
 venvPath = "."
 venv = ".venv"
 typeCheckingMode = "strict"
+
+[tool.uv]
+required-version = ">=0.11"
