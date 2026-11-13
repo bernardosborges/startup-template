@@ -1,4 +1,4 @@
-FROM python:3.14-slim
+FROM python:3.15-slim
 
 # Copy uv binaries from the official image
 COPY --from=ghcr.io/astral-sh/uv:0.11 /uv /uvx /bin/
