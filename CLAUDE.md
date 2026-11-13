@@ -11,6 +11,16 @@ Guidance for AI coding agents working in this repository.
 - `api/` — Python backend (FastAPI): business logic, AI/LLM calls, integrations.
 - `web/` — Frontend (Next.js, TypeScript, Tailwind). Next.js conventions: @web/AGENTS.md
 - `supabase/` — Database migrations, seed data and local Supabase config.
+- `docs/` — Product and engineering docs (map below).
+
+## Docs map
+
+| File | What it is |
+|---|---|
+| @docs/SPEC.md | What the app does. Source of truth for product rules and scope. |
+| @docs/ROADMAP.md | Ordered steps, one PR each, with status and a link to the plan. |
+| `docs/plans/NN-<slug>.md` | One plan per step, following `docs/plans/_template.md`. |
+| `docs/decisions/NNN-<slug>.md` | Non-obvious decisions and why, following `docs/decisions/_template.md`. |
 
 ## Commands
 
@@ -28,7 +38,7 @@ Run from the repo root unless noted.
 
 ## Conventions
 
-- All code, comments, commits and docs in English. User-facing UI text may use the product's language.
+- Code, comments, commits, plans and decisions in English. SPEC, ROADMAP and user-facing UI text in the product's language.
 - Conventional Commits with a scope: `feat(api): ...`, `fix(web): ...`.
 - Python: full type hints (pyright strict). Pydantic models for I/O. Never a bare ignore; use `# pyright: ignore[rule]` with a reason.
 - TypeScript: strict mode. No `any` without a comment explaining why.
@@ -36,18 +46,35 @@ Run from the repo root unless noted.
 - Config comes from env vars via `app/config.py`. Never hardcode URLs or keys. Document new vars in `.env.example`.
 - Database changes only via migrations (`npx supabase migration new <name>`). Every table has RLS enabled.
 - Logging: `structlog.get_logger(__name__)`, event names as `resource.action` (e.g. `invoice.parsed`). Never log secrets.
+- Create and edit files with the edit tools, not shell heredocs.
 
-## How to work
+## How to work (one ROADMAP step at a time)
 
-1. For anything non-trivial, propose a short plan before writing code.
-2. Work in small slices; each slice ends with passing checks.
-3. Add or update tests for every behavior change.
-4. Run the relevant checks before saying a task is done.
-5. If a requirement is ambiguous, ask instead of guessing.
+1. **Plan** in plan mode: read SPEC, ROADMAP and earlier plans' Learnings. For each choice SPEC doesn't settle, give A/B options with a recommendation.
+2. **Approve:** a hook saves the plan into `docs/plans/`. Rename it to `NN-<slug>.md` and set the step to `em andamento`.
+3. **Execute** in a fresh session from the saved plan. One commit per step of the plan, each ending with passing checks. Record unplanned decisions in the plan's "Decisions during execution".
+4. **Close** in the same PR: fill the plan's Learnings, set the step to `em review`, push and open the PR.
+5. **Ship:** CI green, apply migrations, merge, check in production, set the step to `feito`.
+
+## Deploy rules
+
+- Apply migrations (`npx supabase db push --remote`) **before** merging, and keep them backward compatible with the code in production.
+- Split a step into two PRs only when it changes the database or the API: backend first, deployed alone, then web.
+- Set Vercel env vars for both Production and Preview. `NEXT_PUBLIC_*` changes need a redeploy.
+- Previews use the production database: anything done on a preview changes real data.
+- Before adopting a tool option or config file, check its current docs. Options get deprecated and settings get ignored.
+
+## Decisions
+
+<!-- One line per record in docs/decisions/, e.g.
+- 001 — Migrate before merge (ADR) -->
+
+- None yet.
 
 ## Never
 
 - Commit secrets or `.env` files.
-- Bypass hooks with `--no-verify`.
+- Commit directly to `main` (a hook blocks it) or bypass hooks with `--no-verify`.
 - Edit a migration that was already applied; create a new one instead.
 - Use the Supabase secret key in `web/`.
+- Run `supabase db reset --linked`: it wipes the cloud database.
