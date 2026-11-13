@@ -51,10 +51,10 @@ Run from the repo root unless noted.
 ## How to work (one ROADMAP step at a time)
 
 1. **Plan** in plan mode: read SPEC, ROADMAP and earlier plans' Learnings. For each choice SPEC doesn't settle, give A/B options with a recommendation.
-2. **Approve:** a hook saves the plan into `docs/plans/`. Rename it to `NN-<slug>.md` and set the step to `em andamento`.
+2. **Approve:** a hook saves the plan into `docs/plans/`. Rename it to `NN-<slug>.md` and set the step to `in progress`.
 3. **Execute** in a fresh session from the saved plan. One commit per step of the plan, each ending with passing checks. Record unplanned decisions in the plan's "Decisions during execution".
-4. **Close** in the same PR: fill the plan's Learnings, set the step to `em review`, push and open the PR.
-5. **Ship:** CI green, apply migrations, merge, check in production, set the step to `feito`.
+4. **Close** in the same PR: fill the plan's Learnings, set the step to `in review`, push and open the PR.
+5. **Ship:** CI green, apply migrations, merge, check in production, set the step to `done`.
 
 ## Deploy rules
 

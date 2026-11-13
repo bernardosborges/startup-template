@@ -47,7 +47,7 @@ def main() -> None:
     message = (
         f"The approved plan was saved to {relative}. If this plan is a ROADMAP "
         "step, rename it to NN-<slug>.md to match its row, fill the header from "
-        "docs/plans/_template.md and set the row to 'em andamento'. "
+        "docs/plans/_template.md and set the row to 'in progress'. "
         "Otherwise, leave it as is."
     )
     output = {

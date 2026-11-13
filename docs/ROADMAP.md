@@ -14,11 +14,13 @@
 
 | # | Etapa | Status | Plano |
 |---|---|---|---|
-| 1 | <nome curto, ex.: "Login e lista de obras"> | pendente | — |
-| 2 | | pendente | — |
-| 3 | | pendente | — |
+| 1 | <nome curto, ex.: "Login e lista de obras"> | todo | — |
+| 2 | | todo | — |
+| 3 | | todo | — |
 
-**Status:** `pendente` → `em andamento` (plano aprovado) → `em review` (PR aberto) → `feito` (mergeado e conferido em produção). Use `pulado` para etapas que deixaram de fazer sentido, com o motivo na própria linha.
+
+**Status:** `todo` → `in progress` (plan approved) → `in review` (PR open) → `done` (merged and checked in production). Use `skipped` for steps that no longer make sense, with the reason in the row itself.
+
 
 ## Depois do demo
 
