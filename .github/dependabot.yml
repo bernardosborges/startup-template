@@ -6,8 +6,9 @@ updates:
     schedule:
       interval: "weekly"
     groups:
-      python:
+      python-minor-and-patch:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
     commit-message:
       prefix: "build(deps)"
 
@@ -17,8 +18,9 @@ updates:
     schedule:
       interval: "weekly"
     groups:
-      node:
+      node-minor-and-patch:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
     commit-message:
       prefix: "build(deps)"
 
