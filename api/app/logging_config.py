@@ -14,6 +14,9 @@ from structlog.types import EventDict, Processor, WrappedLogger
 from app.config import Settings
 
 _UVICORN_LOGGERS = ("uvicorn", "uvicorn.error", "uvicorn.access")
+# HTTP clients log every request at INFO with the full URL, which can
+# carry identifiers or tokens. Keep only their warnings and errors.
+_HTTP_CLIENT_LOGGERS = ("httpx", "httpcore", "httpx2", "httpcore2")
 
 
 def _drop_color_message(_: WrappedLogger, __: str, event_dict: EventDict) -> EventDict:
@@ -84,3 +87,6 @@ def configure_logging(settings: Settings) -> None:
     access_logger = logging.getLogger("uvicorn.access")
     if not any(isinstance(f, _SkipHealthCheck) for f in access_logger.filters):
         access_logger.addFilter(_SkipHealthCheck())
+
+    for name in _HTTP_CLIENT_LOGGERS:
+        logging.getLogger(name).setLevel(logging.WARNING)
