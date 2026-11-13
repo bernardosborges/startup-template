@@ -4,7 +4,6 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # api/.env, resolved from this file so it loads from any working directory
@@ -29,7 +28,6 @@ class Settings(BaseSettings):
 
     supabase_url: str
     supabase_publishable_key: str
-    supabase_secret_key: SecretStr
 
 
 @lru_cache

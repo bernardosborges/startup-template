@@ -3,7 +3,6 @@
 import logging
 
 import pytest
-from pydantic import SecretStr
 
 from app.config import Settings
 from app.logging_config import configure_logging
@@ -13,7 +12,6 @@ def _settings() -> Settings:
     return Settings(
         supabase_url="http://localhost:54321",
         supabase_publishable_key="test-publishable-key",  # pragma: allowlist secret
-        supabase_secret_key=SecretStr("test-secret-key"),  # pragma: allowlist secret
     )
 
 
