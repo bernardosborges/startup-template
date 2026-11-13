@@ -1,0 +1,39 @@
+version: 2
+updates:
+  # Python dependencies (api/pyproject.toml + uv.lock)
+  - package-ecosystem: "uv"
+    directory: "/api"
+    schedule:
+      interval: "weekly"
+    groups:
+      python:
+        patterns: ["*"]
+    commit-message:
+      prefix: "build(deps)"
+
+  # Node dependencies: web app and the Supabase CLI at the root
+  - package-ecosystem: "npm"
+    directories: ["/", "/web"]
+    schedule:
+      interval: "weekly"
+    groups:
+      node:
+        patterns: ["*"]
+    commit-message:
+      prefix: "build(deps)"
+
+  # Base images in api/Dockerfile (python, uv)
+  - package-ecosystem: "docker"
+    directory: "/api"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "build(deps)"
+
+  # Versions of the actions used in .github/workflows
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "ci(deps)"
