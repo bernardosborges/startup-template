@@ -45,9 +45,10 @@ def main() -> None:
 
     relative = target.relative_to(project_dir)
     message = (
-        f"The approved plan was saved to {relative}. When this step starts, "
-        "rename it to NN-<slug>.md to match its ROADMAP row, fill the header "
-        "from docs/plans/_template.md and set the row to 'em andamento'."
+        f"The approved plan was saved to {relative}. If this plan is a ROADMAP "
+        "step, rename it to NN-<slug>.md to match its row, fill the header from "
+        "docs/plans/_template.md and set the row to 'em andamento'. "
+        "Otherwise, leave it as is."
     )
     output = {
         "hookSpecificOutput": {
