@@ -58,6 +58,24 @@ CI runs everything again on every push and pull request.
 pre-commit run --all-files
 ```
 
+## Workflow
+
+Every change goes through a pull request. `main` only moves by squash merge.
+
+1. Branch off `main`: `git switch -c <type>/<slug>` (e.g. `feat/upload-invoice`).
+2. Commit in small steps with Conventional Commits. Hooks block commits to `main`.
+3. Push and open a PR: `gh pr create`. The template's checklist covers what to do before and after merging.
+4. Wait for CI: `gh pr checks --watch`. No green, no merge.
+5. Apply migrations before merging, if any: `npx supabase db push --remote`.
+6. Merge: `gh pr merge --squash --delete-branch`, then `git switch main && git pull`.
+7. Check the change in production once the deploys finish.
+
+AI-assisted steps follow the plan → approve → execute → close cycle in [CLAUDE.md](CLAUDE.md).
+
+**Branch protection:** GitHub rulesets don't apply to private repos on the free plan,
+so the `no-commit-to-branch` hook protects `main` locally. On a public repo or a paid
+plan, also add a ruleset on `main` that requires a PR and passing CI.
+
 ## Deploy
 
 Every merge to `main` deploys automatically: Vercel publishes `web/` and Railway publishes `api/`.
