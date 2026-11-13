@@ -23,6 +23,10 @@ updates:
         update-types: ["minor", "patch"]
     commit-message:
       prefix: "build(deps)"
+    ignore:
+      # Keep @types/node on the same major as the Node runtime in web/.nvmrc
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
 
   # Base images in api/Dockerfile (python, uv)
   - package-ecosystem: "docker"
