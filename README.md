@@ -22,6 +22,9 @@ Product docs live in `docs/`: the spec, the roadmap, a plan per step and decisio
 ## Getting started
 
 ```bash
+# 0. Only once, right after creating the repo from the template
+python3 scripts/init_project.py <your-project-name>
+
 # 1. Install repo tooling and start local Supabase
 npm install
 npm run db:start
