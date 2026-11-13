@@ -5,7 +5,7 @@ description = "Backend API"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
-    "fastapi[standard]>=0.162.5",
+    "fastapi[standard-no-fastapi-cloud-cli]>=0.162.5",
     "pydantic-settings>=2.16.2",
     "structlog>=26.1.0",
 ]
