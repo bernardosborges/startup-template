@@ -57,6 +57,39 @@ CI runs everything again on every push and pull request.
 pre-commit run --all-files
 ```
 
+## Deploy
+
+Every merge to `main` deploys automatically: Vercel publishes `web/` and Railway publishes `api/`.
+Pushes to other branches create Vercel preview deployments.
+
+### Vercel (web)
+
+- **Root Directory:** `web`
+- `web/vercel.json` skips builds when nothing in `web/` changed.
+
+### Railway (API)
+
+Set these in the Railway dashboard (service → Settings):
+
+- **Root Directory:** `/api` (it builds from `api/Dockerfile`)
+- **Healthcheck Path:** `/health`
+- **Watch Paths:** `/api/**` (patterns are matched from the repo root, even with a Root Directory set)
+
+### Supabase (database)
+
+Apply migrations to the cloud project **before** merging, so the new API never runs against the old schema.
+Write migrations to be backward compatible with the code currently in production.
+
+```bash
+npx supabase db push --remote
+```
+
+### Environment variables
+
+- Set every Vercel variable for both **Production** and **Preview**, or preview builds fail.
+- `NEXT_PUBLIC_*` values are baked in at build time, so changing one needs a redeploy.
+- Previews use the production Supabase project, so anything done on a preview changes real data.
+
 ## Working with AI agents
 
 See [CLAUDE.md](CLAUDE.md) for project conventions and agent guidance.
