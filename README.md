@@ -2,6 +2,7 @@
 
 Opinionated starter for shipping MVPs fast without cutting corners:
 FastAPI + Supabase + Next.js, with linting, strict typing, tests, hooks and CI from day one.
+Product docs live in `docs/`: the spec, the roadmap, a plan per step and decision records.
 
 ## Stack
 
