@@ -74,7 +74,14 @@ Every change goes through a pull request. `main` only moves by squash merge.
    then `git switch main && git pull`.
 6. Check the change in production once the deploys finish.
 
-AI-assisted steps follow the plan → approve → execute → close cycle in [CLAUDE.md](CLAUDE.md).
+AI-assisted steps follow the plan → approve → execute → close cycle in [CLAUDE.md](CLAUDE.md),
+one ROADMAP step at a time:
+
+1. In plan mode, `/plan-step NN` writes the step's plan; approving it saves it to `docs/plans/`.
+2. In a fresh session (`/clear`), `/run-plan NN` creates the branch and makes one commit per
+   step, then stops before pushing. For a plan split into PRs, `/run-plan NN PR 2` runs that PR.
+3. In the plan's last PR, `/run-plan` ends with `/close-step`, which fills the Learnings,
+   sets the step to `done` and opens the PR.
 
 **Branch protection:** GitHub rulesets don't apply to private repos on the free plan,
 so the `no-commit-to-branch` hook protects `main` locally. On a public repo or a paid
