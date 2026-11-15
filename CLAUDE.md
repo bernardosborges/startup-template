@@ -44,6 +44,7 @@ Run from the repo root unless noted.
 - TypeScript: strict mode. No `any` without a comment explaining why.
 - API modules are vertical slices: `app/<module>/{router,service,schemas,repo}.py`. Abstract at the edges (external services behind a `Protocol`), concrete in the core.
 - Config comes from env vars via `app/config.py`. Never hardcode URLs or keys. Document new vars in `.env.example`.
+- Tests never read api/.env: build settings with make_settings from api/tests/settings.py.
 - Database changes only via migrations (`npx supabase migration new <name>`). Every table has RLS enabled.
 - Logging: `structlog.get_logger(__name__)`, event names as `resource.action` (e.g. `invoice.parsed`). Never log secrets.
 - Create and edit files with the edit tools, not shell heredocs.
