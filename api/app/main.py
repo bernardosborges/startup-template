@@ -1,12 +1,13 @@
 """FastAPI application entry point."""
 
-from collections.abc import AsyncGenerator
+from collections.abc import AsyncGenerator, Callable
 from contextlib import asynccontextmanager
 
 import structlog
 from fastapi import FastAPI
 
-from app.config import get_settings
+from app.config import Settings, get_settings
+from app.cors import SettingsCORSMiddleware
 from app.logging_config import configure_logging
 
 logger = structlog.get_logger(__name__)
@@ -25,7 +26,14 @@ async def lifespan(_app: FastAPI) -> AsyncGenerator[None]:
         logger.info("app.stopped")
 
 
+def _route_settings() -> Settings:
+    """The settings the routes get, test overrides included."""
+    provider: Callable[[], Settings] = app.dependency_overrides.get(get_settings, get_settings)
+    return provider()
+
+
 app = FastAPI(title="API", lifespan=lifespan)
+app.add_middleware(SettingsCORSMiddleware, settings=_route_settings)
 
 
 @app.get("/health")
