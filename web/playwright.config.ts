@@ -11,6 +11,9 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: CI,
   retries: CI ? 1 : 0,
+  // `next dev` compiles each route on its first request: too many workers at once outrun it
+  // and time out. CI runs `next start`, which serves a finished build.
+  workers: CI ? 4 : 2,
   reporter: CI ? [["github"], ["html", { open: "never" }]] : "list",
   use: {
     baseURL: WEB_URL,
@@ -18,19 +21,22 @@ export default defineConfig({
     screenshot: "only-on-failure",
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  // Never reuse a running server: it could be stale (old code, other env). A run fails fast
+  // if :3000 or :8000 is taken, so stop your dev servers first.
   webServer: [
     {
       command: `uv run fastapi run app/main.py --port ${new URL(API_URL).port || 8000}`,
       cwd: "../api",
       url: `${API_URL}/health`,
       env: { CORS_ALLOW_ORIGINS: WEB_URL },
-      reuseExistingServer: !CI,
+      reuseExistingServer: false,
       timeout: 60_000,
     },
     {
-      command: "npm run dev",
+      // CI builds first and tests the production server, as the Next.js testing guide advises
+      command: CI ? "npm run start" : "npm run dev",
       url: WEB_URL,
-      reuseExistingServer: !CI,
+      reuseExistingServer: false,
       timeout: 120_000,
     },
   ],
