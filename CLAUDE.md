@@ -30,6 +30,7 @@ Run from the repo root unless noted.
 |---|---|
 | Start local Supabase | `npm run db:start` |
 | Reset local DB (migrations + seed) | `npm run db:reset` |
+| Database tests (pgTAP, local stack) | `npm run db:test` |
 | API dev server | `cd api && uv run fastapi dev app/main.py` |
 | API checks | `cd api && uv run ruff check . && uv run ruff format --check . && uv run pyright && uv run pytest` |
 | Web dev server | `cd web && npm run dev` |
