@@ -73,3 +73,36 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  db:
+    name: DB · migrations and pgTAP tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: web/.nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install Supabase CLI
+        run: npm ci
+
+      # Keep db, gotrue and storage-api: tests that touch auth or storage need the schemas
+      # those services migrate on start. A fresh stack applies every migration.
+      - name: Start Supabase (applies every migration)
+        run: >-
+          npx supabase start
+          -x realtime,imgproxy,kong,mailpit,postgrest,postgres-meta,studio,edge-runtime,logflare,vector,supavisor
+
+      - name: pgTAP tests
+        run: npm run db:test
+
+      - name: Stop Supabase
+        if: always()
+        run: npx supabase stop --no-backup

@@ -74,6 +74,10 @@ npm run db:reset   # apply every migration from scratch
 npm run db:test    # run the pgTAP tests
 ```
 
+In CI, the `db` job starts a fresh stack with only `db`, `gotrue` and `storage-api`, which applies
+every migration from scratch, then runs `npm run db:test`. It needs no secrets. A broken migration
+or a failing assertion turns the PR red.
+
 ## Workflow
 
 Every change goes through a pull request. `main` only moves by squash merge.
