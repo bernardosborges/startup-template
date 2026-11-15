@@ -65,6 +65,16 @@ Run from the repo root unless noted.
 - Previews use the production database: anything done on a preview changes real data.
 - Before adopting a tool option or config file, check its current docs. Options get deprecated and settings get ignored.
 
+## Permissions
+
+`.claude/settings.json` sets what the agent may run. The rule: **secrets and remote databases are never touched by the model.**
+
+- **Allowed without asking** (read-only or local-only): git status/diff/log/show/branch/add/commit/switch/checkout/fetch/pull; `uv run` pytest/ruff/pyright, `uv sync`, `uv add`; `npm run`, `npm install`, `npx tsc`, `npx eslint`; `pre-commit run`; `gh pr view/list/checks`, `gh issue view`, `gh run view`; local Supabase (`start`, `stop`, `status`, `db reset`, `migration new`, `test db`, `gen types --local`).
+- **Always denied:** any command containing `--linked` or `--remote`, and `supabase link` (the cloud database is changed only by a human); `git push --force`/`-f`, `git reset --hard`, `git clean`, `--no-verify` and `git commit -n` (lost work or skipped hooks); reading or editing `.env*` files except `.env.example` (secrets).
+- **Everything else asks**, including `git push`, `gh pr create` and `gh pr merge`.
+
+Deny rules match text, so they also block a commit message or a `gh` body passed inline that contains `--linked` or `--remote`. Write those with `-F`/`--body-file`. Deny rules are a guardrail, not a security boundary: a command written in another form can get past them.
+
 ## Decisions
 
 <!-- One line per record in docs/decisions/, e.g.
