@@ -78,6 +78,36 @@ In CI, the `db` job starts a fresh stack with only `db`, `gotrue` and `storage-a
 every migration from scratch, then runs `npm run db:test`. It needs no secrets. A broken migration
 or a failing assertion turns the PR red.
 
+### End-to-end tests
+
+[Playwright](https://playwright.dev/) tests the web, the API and Supabase together, in Chromium,
+from `web/e2e/`. The starter test checks that the home page loads and that a browser on the
+web's origin can call the API's `/health`.
+
+```bash
+npm run db:start               # Supabase must be running
+cd web
+npx playwright install chromium   # once
+npm run e2e                    # starts the API and `next dev`, runs the tests, stops them
+```
+
+Every run starts its own API (`:8000`) and web (`:3000`) and never reuses a running one, so it
+can't test a stale server. Stop your dev servers first, or the run fails at once with "is
+already used". Playwright reads `web/.env.local` and the API reads `api/.env`. Locally it uses 2
+workers, because `next dev` compiles each route on its first request and more workers time out.
+To test the production build as CI does: `npm run build && CI=1 npm run e2e`.
+
+**Seeding data:** each test signs up its own user and creates what it needs through the same
+doors a user has (the API and the Supabase Data and Storage APIs), with that user's own access
+token. Never use the secret key (service role): it bypasses RLS, so a broken policy would go
+unnoticed, and the key would have to live in the test environment. No test-only endpoints or
+switches in production code either. Tests never share data, so they run in parallel without
+cleanup.
+
+In CI, the `e2e` job starts Supabase (without Studio and the other extras), builds the web, runs
+the suite against `next start` with 4 workers and uploads the report and traces only when it
+fails. It needs no secrets: the publishable key comes from `supabase status`.
+
 ## Workflow
 
 Every change goes through a pull request. `main` only moves by squash merge.
