@@ -1,6 +1,6 @@
 # NN — <Step name>
 
-**Status:** in progress | in review | done
+**Status:** in progress | done
 **Branch:** `<type>/<slug>`
 **PR:** <link, once opened>
 **Depends on:** <earlier steps, or "—">

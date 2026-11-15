@@ -19,7 +19,7 @@
 | 3 | | todo | — |
 
 
-**Status:** `todo` → `in progress` (plan approved) → `in review` (PR open) → `done` (merged and checked in production). Use `skipped` for steps that no longer make sense, with the reason in the row itself.
+**Status:** `todo` → `in progress` (plan approved) → `done` (set in the step's closing commit, so it lands with the merge). Use `skipped` for steps that no longer make sense, with the reason in the row itself.
 
 
 ## Depois do demo

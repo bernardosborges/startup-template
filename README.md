@@ -68,10 +68,11 @@ Every change goes through a pull request. `main` only moves by squash merge.
 1. Branch off `main`: `git switch -c <type>/<slug>` (e.g. `feat/upload-invoice`).
 2. Commit in small steps with Conventional Commits. Hooks block commits to `main`.
 3. Push and open a PR: `gh pr create`. The template's checklist covers what to do before and after merging.
-4. Wait for CI: `gh pr checks --watch`. No green, no merge.
-5. Apply migrations before merging, if any: `npx supabase db push --remote`.
-6. Merge: `gh pr merge --squash --delete-branch`, then `git switch main && git pull`.
-7. Check the change in production once the deploys finish.
+4. Apply migrations before merging, if any: `npx supabase db push --remote`.
+5. Merge only after CI passes (no green, no merge):
+   `gh pr checks --watch --fail-fast && gh pr merge --squash --delete-branch`,
+   then `git switch main && git pull`.
+6. Check the change in production once the deploys finish.
 
 AI-assisted steps follow the plan → approve → execute → close cycle in [CLAUDE.md](CLAUDE.md).
 
@@ -96,6 +97,11 @@ Set these in the Railway dashboard (service → Settings):
 - **Root Directory:** `/api` (it builds from `api/Dockerfile`)
 - **Healthcheck Path:** `/health`
 - **Watch Paths:** `/api/**` (patterns are matched from the repo root, even with a Root Directory set)
+- **Wait for CI:** on, so a merge to `main` deploys only after GitHub Actions passes.
+
+Variable changes are staged: open the purple banner at the top of the canvas and
+click Deploy. A git push or a Redeploy doesn't apply them. With Wait for CI on,
+that deploy also waits for CI.
 
 ### Supabase (database)
 
