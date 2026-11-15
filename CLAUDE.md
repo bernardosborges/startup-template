@@ -51,10 +51,10 @@ Run from the repo root unless noted.
 
 ## How to work (one ROADMAP step at a time)
 
-1. **Plan** in plan mode: read SPEC, ROADMAP and earlier plans' Learnings. For each choice SPEC doesn't settle, give A/B options with a recommendation.
-2. **Approve:** a hook saves the plan into `docs/plans/`. Rename it to `NN-<slug>.md` and set the step to `in progress`.
-3. **Execute** in a fresh session from the saved plan. One commit per step of the plan, each ending with passing checks. Record unplanned decisions in the plan's "Decisions during execution". When executing a plan, run all steps without pausing to ask whether to continue. Stop only to ask a real question, when a check fails, or before any `--remote`, `--linked` or push command.
-4. **Close** in the same PR: fill the plan's Learnings, set the step and the plan to `done` in the closing commit, push and open the PR.
+1. **Plan** in plan mode with `/plan-step NN`: it reads SPEC, ROADMAP, decisions and earlier plans, and gives A/B options with a recommendation for each choice SPEC doesn't settle.
+2. **Approve:** a hook saves the plan into `docs/plans/`; `/plan-step` renames it to `NN-<slug>.md` and stops.
+3. **Execute** in a fresh session with `/run-plan NN` (add `PR n` for a multi-PR plan). One commit per step of the plan, each ending with passing checks; the first sets the step to `in progress`. Record unplanned decisions in the plan's "Decisions during execution". When executing a plan, run all steps without pausing to ask whether to continue. Stop only to ask a real question, when a check fails, or before any `--remote`, `--linked` or push command.
+4. **Close** in the same PR with `/close-step` (`/run-plan` runs it in the plan's last PR): fill the plan's Learnings, set the step and the plan to `done` in the closing commit, push and open the PR.
 5. **Ship:** apply migrations, then merge only after CI passes: `gh pr checks --watch --fail-fast && gh pr merge --squash --delete-branch`. Check in production.
 
 ## Deploy rules
