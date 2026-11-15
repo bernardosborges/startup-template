@@ -29,6 +29,16 @@ class Settings(BaseSettings):
     supabase_url: str
     supabase_publishable_key: str
 
+    # Web origins a browser may call the API from, comma-separated. Exact origins only:
+    # previews use the production database, so their URLs are left out on purpose.
+    cors_allow_origins: str = ""
+
+    @property
+    def cors_origins(self) -> list[str]:
+        """`cors_allow_origins` as a list, without blanks or trailing slashes."""
+        origins = (origin.strip().rstrip("/") for origin in self.cors_allow_origins.split(","))
+        return [origin for origin in origins if origin]
+
 
 @lru_cache
 def get_settings() -> Settings:

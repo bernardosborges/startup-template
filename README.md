@@ -122,6 +122,10 @@ Set these in the Railway dashboard (service → Settings):
 - **Healthcheck Path:** `/health`
 - **Watch Paths:** `/api/**` (patterns are matched from the repo root, even with a Root Directory set)
 - **Wait for CI:** on, so a merge to `main` deploys only after GitHub Actions passes.
+- **`CORS_ALLOW_ORIGINS`** (Variables): the Vercel production domain plus `http://localhost:3000`,
+  comma-separated with no trailing slash, e.g. `https://<app>.vercel.app,http://localhost:3000`.
+  Leave out Vercel preview origins: previews use the production database. Empty means no
+  browser can call the API.
 
 Variable changes are staged: open the purple banner at the top of the canvas and
 click Deploy. A git push or a Redeploy doesn't apply them. With Wait for CI on,
