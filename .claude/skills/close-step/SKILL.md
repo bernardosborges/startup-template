@@ -1,6 +1,6 @@
 ---
 name: close-step
-description: Close the current ROADMAP step. Runs the checks, compares the work with the step's plan, fills the plan's Learnings, sets the step to "in review" and opens the PR. Use when the user runs /close-step or says the step is done.
+description: Close the current ROADMAP step. Runs the checks, compares the work with the step's plan, fills the plan's Learnings, sets the step to "done" and opens or updates the PR. Use when the user runs /close-step or says the step is done.
 disable-model-invocation: true
 ---
 
@@ -51,16 +51,25 @@ future step would want to know.
 
 ## 6. Update status and commit
 
-- In the plan: `Status: in review` and the branch name.
-- In `docs/ROADMAP.md`: set the row to `in review` and link the plan.
+The step is `done` in this closing commit, never `in review`: the status
+lands on `main` with the merge.
+
+- In the plan: `Status: done` and the branch name.
+- In `docs/ROADMAP.md`: set the row to `done` and link the plan.
 - Commit only these docs: `docs: close step NN`.
 
-## 7. Open the PR
+## 7. Open or update the PR
 
 - Push the branch.
-- Read `.github/pull_request_template.md`, fill it in (What, the plan path,
-  `Closes #N` if an issue exists) and create the PR with
-  `gh pr create --title "<conventional title>" --body-file <filled file>`.
+- Read `.github/pull_request_template.md` and fill it in (What, the plan path,
+  `Closes #N` if an issue exists) into a file. Always pass the body as a
+  file, never with `--body`.
+- Check for an open PR on this branch:
+  `gh pr view --json number,state --jq 'select(.state == "OPEN") | .number'`.
+  - None: `gh pr create --title "<conventional title>" --body-file <filled file>`.
+  - One exists: update its body instead of creating a new PR, with
+    `gh api -X PATCH repos/{owner}/{repo}/pulls/<number> -F body=@<filled file>`.
+    Don't use `gh pr edit`: it fails on repos touched by Projects classic.
 - Leave the checklist boxes unticked: they are for the user.
 
 ## 8. Report
