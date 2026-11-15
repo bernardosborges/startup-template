@@ -61,6 +61,23 @@ CI runs everything again on every push and pull request.
 pre-commit run --all-files
 ```
 
+### Database tests
+
+The schema is tested with [pgTAP](https://pgtap.org/) against the local stack. Tests live in
+`supabase/tests/database/NN_<topic>.test.sql`. Each file runs in a transaction that is rolled
+back (`begin; select plan(n); ... select * from finish(); rollback;`), so tests leave no data
+behind.
+
+```bash
+npm run db:start   # Supabase must be running
+npm run db:reset   # apply every migration from scratch
+npm run db:test    # run the pgTAP tests
+```
+
+In CI, the `db` job starts a fresh stack with only `db`, `gotrue` and `storage-api`, which applies
+every migration from scratch, then runs `npm run db:test`. It needs no secrets. A broken migration
+or a failing assertion turns the PR red.
+
 ## Workflow
 
 Every change goes through a pull request. `main` only moves by squash merge.

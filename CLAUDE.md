@@ -30,6 +30,7 @@ Run from the repo root unless noted.
 |---|---|
 | Start local Supabase | `npm run db:start` |
 | Reset local DB (migrations + seed) | `npm run db:reset` |
+| Database tests (pgTAP, local stack) | `npm run db:test` |
 | API dev server | `cd api && uv run fastapi dev app/main.py` |
 | API checks | `cd api && uv run ruff check . && uv run ruff format --check . && uv run pyright && uv run pytest` |
 | Web dev server | `cd web && npm run dev` |
@@ -45,7 +46,8 @@ Run from the repo root unless noted.
 - API modules are vertical slices: `app/<module>/{router,service,schemas,repo}.py`. Abstract at the edges (external services behind a `Protocol`), concrete in the core.
 - Config comes from env vars via `app/config.py`. Never hardcode URLs or keys. Document new vars in `.env.example`.
 - Tests never read api/.env: build settings with make_settings from api/tests/settings.py.
-- Database changes only via migrations (`npx supabase migration new <name>`). Every table has RLS enabled.
+- Database changes only via migrations (`npx supabase migration new <name>`). Every table has RLS enabled (`supabase/tests/database/00_rls.test.sql` checks it).
+- New Supabase projects don't expose new `public` tables to the Data API: a table without grants fails with `42501`. So the migration that creates a table also, in the same file: enables RLS, adds one policy per operation, and grants explicitly to the roles that need it, e.g. `grant select, insert, update, delete on table public.x to authenticated;`. Grant to `anon` only for data that is public, and to `service_role` only if server code uses the secret key. Sequences and functions don't inherit table grants: grant `usage, select` on sequences of `serial` columns and `execute` on functions called through the API. The template sets `[api] auto_expose_new_tables = false` in `supabase/config.toml`, so the local stack behaves the same and a missing grant fails locally too.
 - Logging: `structlog.get_logger(__name__)`, event names as `resource.action` (e.g. `invoice.parsed`). Never log secrets.
 - Create and edit files with the edit tools, not shell heredocs.
 
