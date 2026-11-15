@@ -4,19 +4,12 @@ import logging
 
 import pytest
 
-from app.config import Settings
 from app.logging_config import configure_logging
-
-
-def _settings() -> Settings:
-    return Settings(
-        supabase_url="http://localhost:54321",
-        supabase_publishable_key="test-publishable-key",  # pragma: allowlist secret
-    )
+from tests.settings import make_settings
 
 
 @pytest.mark.parametrize("name", ["httpx", "httpcore", "httpx2", "httpcore2"])
 def test_http_client_request_logs_are_silenced(name: str) -> None:
-    configure_logging(_settings())
+    configure_logging(make_settings())
 
     assert logging.getLogger(name).getEffectiveLevel() == logging.WARNING
